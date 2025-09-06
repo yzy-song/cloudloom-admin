@@ -4,32 +4,35 @@
  * @LastEditors: yzy
  * @LastEditTime: 2025-08-20 16:27:16
  */
-import { type Product } from '@/types'
 
-export const formatCurrency = (amount: number, currency = 'EUR'): string => {
-  return new Intl.NumberFormat('en-IE', {
-    style: 'currency',
+import type { Product } from "@/api/endpoints/product";
+
+export const formatCurrency = (amount: number, currency = "EUR"): string => {
+  return new Intl.NumberFormat("en-IE", {
+    style: "currency",
     currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(amount)
-}
+  }).format(amount);
+};
 
-export const formatDate = (date: string | Date, locale = 'en-IE'): string => {
+export const formatDate = (date: string | Date, locale = "en-IE"): string => {
   return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(new Date(date))
-}
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(date));
+};
 
 export const getProductPriceRange = (product: Product): string => {
-  if (product.rentalPrice) {
-    return `${formatCurrency(product.rentalPrice)} - ${formatCurrency(product.price)}`
+  if (product.price) {
+    return `${formatCurrency(product.price)} - ${formatCurrency(
+      product.price
+    )}`;
   }
-  return formatCurrency(product.price)
-}
+  return formatCurrency(product.price);
+};
 
 export const capitalizeFirst = (str: string): string => {
-  return str.charAt(0).toUpperCase() + str.slice(1)
-}
+  return str.charAt(0).toUpperCase() + str.slice(1);
+};

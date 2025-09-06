@@ -56,7 +56,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import { uploadFile } from '@/api/endpoints/upload'
+import { uploadFiles } from '@/api/endpoints/upload'
+import { logger } from '@/utils/logger'
 
 const auth = useAuthStore()
 const loading = ref(false)
@@ -82,10 +83,11 @@ const pwdForm = ref({
 const onAvatarChange = async (files: File[]) => {
   if (!files || files.length === 0) return
   const file = files[0]
-  const res = await uploadFile(file)
-  if (res.data.url) {
-    form.value.avatar = res.data.url
-  }
+  const res = await uploadFiles([file], 'avatar')
+  logger.info('上传头像结果', res)
+  // if (res.data) {
+  //   form.value.avatar = res.data
+  // }
 }
 
 const onSave = async () => {

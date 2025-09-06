@@ -9,7 +9,6 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppFooter: typeof import('./components/AppFooter.vue')['default']
-    copy: typeof import('./components/RoleTable.vue')['default']
     HelloWorld: typeof import('./components/HelloWorld.vue')['default']
     ProductTable: typeof import('./components/ProductTable.vue')['default']
     RoleTable: typeof import('./components/RoleTable.vue')['default']
